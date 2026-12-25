@@ -2,6 +2,7 @@
 name = "fleet"
 version = "0.1.0"
 description = "Runner-agnostic dispatch queue for agy, claude and cursor sessions"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "pyyaml>=6.0.3",
