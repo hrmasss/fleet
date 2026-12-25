@@ -113,3 +113,7 @@ docs/decisions.md     what was chosen, what was rejected, and what was wrong
 that turned out to be wrong and what the evidence was that overturned them — a dispatcher
 that reports a full tank on an empty account is the kind of bug this project keeps finding,
 and the log is mostly about how.
+
+## Licence
+
+MIT. See `LICENSE`.
