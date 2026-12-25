@@ -1,8 +1,8 @@
 # fleet
 
-A dispatch queue for coding agent sessions. You fill it; it keeps the runners busy, checks
-that finished work actually shipped, and interrupts you only when something is genuinely
-blocked.
+A dispatch queue for coding agent sessions. You fill it; it starts the next session when
+one ends, checks that finished work actually shipped, and interrupts you only when
+something is genuinely blocked.
 
 Runner-agnostic by construction. `agy` (Antigravity), `claude` (Claude Code) and `cursor`
 (cursor-agent) are adapters, not assumptions, and nothing outside `src/fleet/adapters/` is
@@ -10,13 +10,13 @@ allowed to know which one is in use.
 
 ## Why
 
-Three agent accounts sat idle with quota remaining while a dozen briefed sessions waited,
-because nothing counted free slots and nothing fired when a session ended. Separately, five
-sessions in one week merged a green PR and stopped without deploying it — every brief named
-the step, and it kept happening anyway.
+A dozen briefed sessions sat waiting, because nothing counted free slots and nothing fired
+when a session ended. Separately, five sessions in one week merged a green PR and stopped
+without deploying it. Every brief named the step, and it kept happening anyway.
 
-So: a queue that starts the next session the moment one finishes, and a gate that refuses
-to believe a session is done until production is actually running its code.
+So: a queue that starts the next session the moment one finishes, and a ship check, the
+gate, that refuses to believe a session is done until production is actually running its
+code.
 
 ## What it does
 
